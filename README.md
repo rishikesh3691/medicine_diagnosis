@@ -43,26 +43,6 @@ Frontend
 Other
 - ReportLab (PDF generation)
 
-Project Structure
-
-MedicineDiagnosingSystem/
-│
-├── app.py
-├── database.db
-├── Behavioral_Disorders_TD-PCL_expanded.xlsx
-│
-├── templates/
-│ ├── index.html
-│ ├── signup.html
-│ ├── home.html
-│ ├── diagnosis.html
-│ ├── result.html
-│ ├── about.html
-│ └── contact.html
-│
-└── README.md
-
-
 ---
 
 How It Works
