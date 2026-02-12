@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Diagnosis Result</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+
+body{
+background:linear-gradient(135deg,#e3f2fd,#bbdefb);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+header{
+background:#0d47a1;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 40px;
+}
+
+header img{width:45px;}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+font-weight:500;
+}
+
+main{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:60px 20px;
+}
+
+.result-card{
+background:white;
+width:600px;
+padding:40px;
+border-radius:18px;
+box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.result-item{
+margin-bottom:20px;
+}
+
+.result-item h3{
+color:#0d47a1;
+margin-bottom:8px;
+}
+
+.btn{
+display:inline-block;
+margin-top:15px;
+padding:12px 24px;
+background:#0d47a1;
+color:white;
+border-radius:8px;
+text-decoration:none;
+transition:.3s;
+}
+
+.btn:hover{
+background:#1565c0;
+}
+
+footer{
+background:#0d47a1;
+color:white;
+text-align:center;
+padding:12px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="https://cdn-icons-png.flaticon.com/512/2913/2913465.png">
+<nav>
+<a href="/home">Home</a>
+<a href="/diagnosis">Diagnosis</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav>
+</header>
+
+<main>
+
+<div class="result-card">
+
+<h2 style="color:#0d47a1;margin-bottom:20px;">Diagnosis Result</h2>
+
+<div class="result-item">
+<h3>Patient Name</h3>
+<p>{{ patient }}</p>
+</div>
+
+<div class="result-item">
+<h3>Predicted Disorder</h3>
+<p>{{ disease_name }}</p>
+</div>
+
+<div class="result-item">
+<h3>Precautions</h3>
+<p>{{ precautions }}</p>
+</div>
+
+<a href="/download_pdf" class="btn">📄 Download PDF</a>
+<a href="/diagnosis" class="btn">Diagnose Again</a>
+
+</div>
+
+</main>
+
+<footer>
+© 2025 Medicine Diagnosing System | Developed by College Students
+</footer>
+
+</body>
+</html>

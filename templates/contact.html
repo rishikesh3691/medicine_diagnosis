@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact - Medicine Diagnosing System</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#e3f2fd,#bbdefb);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+header{
+background:#0d47a1;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+header img{
+width:45px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:#ffeb3b;
+}
+
+/* MAIN */
+main{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:50px;
+flex-wrap:wrap;
+padding:60px 20px;
+animation:fadeIn 1s ease;
+}
+
+h1{
+color:#0d47a1;
+text-align:center;
+margin-bottom:20px;
+}
+
+/* CARDS */
+.info-box, .contact-form{
+background:white;
+border-radius:18px;
+padding:35px;
+width:380px;
+box-shadow:0 8px 25px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.info-box:hover, .contact-form:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.info-box h3,
+.contact-form h3{
+color:#0d47a1;
+margin-bottom:20px;
+text-align:center;
+}
+
+.info-item{
+margin-bottom:15px;
+font-size:1rem;
+color:#444;
+display:flex;
+align-items:center;
+}
+
+.info-item span{
+font-size:1.3rem;
+margin-right:10px;
+}
+
+/* FORM */
+input, textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border-radius:10px;
+border:1px solid #ccc;
+outline:none;
+transition:.3s;
+}
+
+input:focus, textarea:focus{
+border-color:#0d47a1;
+box-shadow:0 0 8px rgba(13,71,161,.3);
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0d47a1;
+color:white;
+border:none;
+border-radius:10px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1565c0;
+transform:scale(1.05);
+}
+
+/* FOOTER */
+footer{
+background:#0d47a1;
+color:white;
+text-align:center;
+padding:15px 0;
+margin-top:auto;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.4);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+animation:pop .4s ease;
+}
+
+.popup-content a{
+display:inline-block;
+margin-top:15px;
+background:#0d47a1;
+color:white;
+padding:8px 18px;
+border-radius:8px;
+text-decoration:none;
+}
+
+@keyframes pop{
+from{transform:scale(.8);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:900px){
+main{
+flex-direction:column;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="https://cdn-icons-png.flaticon.com/512/2913/2913465.png" alt="Logo">
+<nav>
+<a href="/">Login</a>
+<a href="/signup">Signup</a>
+<a href="/home">Home</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav>
+</header>
+
+<main>
+
+<!-- Contact Info Card -->
+<div class="info-box">
+<h3>Contact Information</h3>
+
+<div class="info-item"><span>📍</span>Jain University, Bengaluru</div>
+<div class="info-item"><span>📞</span>+91 98765 43210</div>
+<div class="info-item"><span>✉</span>support@meddiagnose.in</div>
+
+<p style="margin-top:20px;color:#555;">
+We are happy to assist you with any queries regarding diagnosis or system usage.
+</p>
+</div>
+
+<!-- Contact Form Card -->
+<div class="contact-form">
+<h3>Send Message</h3>
+
+<form method="POST" action="{{ url_for('contact') }}">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<textarea name="message" rows="4" placeholder="Type your message..." required></textarea>
+<button type="submit">Send Message</button>
+</form>
+
+</div>
+
+</main>
+
+<footer>
+© 2025 Medicine Diagnosing System | Developed by College Students
+</footer>
+
+{% if success %}
+<div class="popup">
+<div class="popup-content">
+<h3>✅ Message Sent!</h3>
+<p>Thank you for contacting us.</p>
+<a href="{{ url_for('home') }}">OK</a>
+</div>
+</div>
+{% endif %}
+
+</body>
+</html>
